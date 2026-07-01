@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Planificador de Dieta Semanal - José</title>
+    <style>
+        :root {
+            --bg-color: #f4f7f6;
+            --card-bg: #ffffff;
+            --text-color: #1a252f;
+            --accent-color: #27ae60;
+            --accent-hover: #219653;
+            --border-color: #cccccc;
+            --shadow: 0 4px 15px rgba(0,0,0,0.08);
+            --primary: #2c3e50;
+            --secondary: #5a6364;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            padding: 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 650px;
+            background: var(--card-bg);
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+            padding: 25px;
+            border: 2px solid var(--border-color);
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 25px;
+            border-bottom: 2px dashed var(--border-color);
+            padding-bottom: 15px;
+        }
+
+        h1 {
+            font-size: 32px;
+            color: var(--primary);
+        }
+
+        /* Selector de día rápido */
+        .day-selector-container {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding-bottom: 12px;
+            margin-bottom: 25px;
+            scrollbar-width: auto;
+        }
+
+        .day-tab {
+            padding: 12px 20px;
+            background: #e2e8f0;
+            border: 1px solid #cbd5e1;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 18px;
+            color: var(--primary);
+            white-space: nowrap;
+            transition: all 0.2s;
+        }
+
+        .day-tab.active {
+            background: var(--accent-color);
+            color: white;
+            border-color: var(--accent-hover);
+        }
+
+        /* Controles de Navegación Simétricos */
+        .nav-controls {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+            background: #edf2f7;
+            padding: 15px;
+            border-radius: 12px;
+        }
+
+        .current-day-title {
+            font-size: 32px;
+            font-weight: 800;
+            color: var(--accent-color);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-align: center;
+            width: 100%;
+        }
+
+        .nav-buttons-row {
+            display: flex;
+            justify-content: space-between;
+            width: 100%;
+            gap: 15px;
+        }
+
+        .btn {
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 700;
+            transition: background 0.2s;
+            display: flex;
+            flex-direction: column; /* Flecha arriba, texto abajo */
+            align-items: center;
+            justify-content: center;
+            flex: 1; /* Distribución idéntica del espacio */
+            padding: 10px 15px;
+        }
+
+        .btn-nav {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-nav:hover {
+            background: #1a252f;
+        }
+
+        .btn-arrow {
+            font-size: 26px; /* Flecha bien visible */
+            line-height: 1;
+            margin-bottom: 4px;
+        }
+
+        .btn-text {
+            font-size: 16px; /* Texto debajo equilibrado */
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .btn-today {
+            background: #27ae60;
+            color: white;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            margin: 0 auto;
+            flex-direction: row; /* Este botón se mantiene clásico */
+            gap: 8px;
+            padding: 14px 24px;
+            font-size: 18px;
+        }
+
+        .btn-today:hover {
+            background: #219653;
+        }
+
+        /* Secciones de comidas */
+        .meals-container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .meal-card {
+            background: #fafbfc;
+            border-left: 8px solid var(--primary);
+            border-radius: 0 12px 12px 0;
+            padding: 20px;
+            border-top: 1px solid var(--border-color);
+            border-right: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+            transition: transform 0.2s, box-shadow 0.2s;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .meal-card.checked {
+            border-left-color: var(--accent-color);
+            background: #f2f9f4;
+            opacity: 0.75;
+        }
+
+        .meal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 6px;
+        }
+
+        .meal-name {
+            font-weight: 800;
+            font-size: 18px;
+            color: var(--primary);
+            text-transform: uppercase;
+        }
+
+        .meal-card.checked .meal-name {
+            color: var(--accent-color);
+        }
+
+        .checkbox-container {
+            width: 26px;
+            height: 26px;
+            border: 3px solid #a0aec0;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+
+        .meal-card.checked .checkbox-container {
+            background: var(--accent-color);
+            border-color: var(--accent-color);
+        }
+
+        .checkbox-container::after {
+            content: "✓";
+            color: white;
+            font-size: 18px;
+            font-weight: bold;
+            display: none;
+        }
+
+        .meal-card.checked .checkbox-container::after {
+            display: block;
+        }
+
+        .meal-content {
+            font-size: 20px;
+            line-height: 1.6;
+            white-space: pre-line;
+            color: #1a252f;
+            font-weight: 500;
+        }
+
+        .meal-card.checked .meal-content {
+            text-decoration: line-through;
+            color: #7f8c8d;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>Mi Dieta Semanal</h1>
+    </header>
+
+    <!-- Selector Rápido de Días -->
+    <div class="day-selector-container" id="dayTabs">
+        <!-- Generado dinámicamente -->
+    </div>
+
+    <!-- Controles de Navegación Modificados (Diseño Vertical Interno) -->
+    <div class="nav-controls">
+        <div class="current-day-title" id="currentDayLabel">Lunes</div>
+        <div class="nav-buttons-row">
+            <button class="btn btn-nav" onclick="changeDay(-1)">
+                <span class="btn-arrow">←</span>
+                <span class="btn-text">Atrás</span>
+            </button>
+            <button class="btn btn-nav" onclick="changeDay(1)">
+                <span class="btn-arrow">→</span>
+                <span class="btn-text">Sig.</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Contenedor de Comidas -->
+    <div class="meals-container" id="mealsContainer">
+        <!-- Generado dinámicamente -->
+    </div>
+
+    <div style="text-align: center; margin-top: 25px;">
+        <button class="btn btn-today" onclick="setToday()">📅 IR AL DÍA DE HOY</button>
+    </div>
+</div>
+
+<script {see_file_for_full_script}>
+    // El script de JavaScript se mantiene exactamente igual, controlando el reinicio semanal automático los lunes y la navegación por los días.
+    const dieta = [
+  {
+    "dia": "Lunes",
+    "desayuno": "DESAYUNO:\nCafé con leche.\n1 Tostada con mermelada diet.\n\nMEDIA MAÑANA:\nBocadillo pequeño (50g) de jamón, queso o pavo.\n1 Cortado.",
+    "comida": "Tomates Kumato cherry enteros (sin rellenar) y aliñados.\nFilete de ternera (Freidora de aire: 8 min o vuelta y vuelta en plancha).\n1 pieza de fruta.",
+    "merienda": "Elegir una opción:\n- 3 nueces\n- 1 pieza de fruta\n- 1 yogur desnatado\n- 2 tortitas de arroz/avena",
+    "cena": "Crema de calabacín de brik (calentar al microondas) con taquitos de jamón.\nTiras de pollo asadas (de paquete) envueltas en fajita integral.\n1 Yogur."
+  },
+  {
+    "dia": "Martes",
+    "desayuno": "DESAYUNO:\nCafé con leche.\n1 Tostada con mermelada diet.\n\nMEDIA MAÑANA:\nBocadillo pequeño (50g) de jamón, queso o pavo.\n1 Cortado.",
+    "comida": "Vasito de arroz integral de microondas (1 min).\nMezclado con ensalada de bolsa, 1 huevo duro (ya comprado cocido) y latita de pollo al natural.\n1 pieza de fruta.",
+    "merienda": "Elegir una opción:\n- 3 nueces\n- 1 pieza de fruta\n- 1 yogur desnatado\n- 2 tortitas de arroz/avena",
+    "cena": "Bolsa de brócoli o coliflor para microondas (Al vapor: 4 min).\nHamburguesa de ternera (Freidora de aire: 10 min).\n1 Yogur."
+  },
+  {
+    "dia": "Miércoles",
+    "desayuno": "DESAYUNO:\nCafé con leche.\n1 Tostada con mermelada diet.\n\nMEDIA MAÑANA:\nBocadillo pequeño (50g) de jamón, queso o pavo.\n1 Cortado.",
+    "comida": "Crema Vichyssoise de brik 100% natural (fría).\nMedia berenjena cubierta con atún y queso (Asada en freidora de aire: 15 min).\n1 pieza de fruta.",
+    "merienda": "Elegir una opción:\n- 3 nueces\n- 1 pieza de fruta\n- 1 yogur desnatado\n- 2 tortitas de arroz/avena",
+    "cena": "Bote de cristal de judía verde con patata (Escurrir y calentar).\nTacos de salmón o rape (Freidora de aire: 8 min, o al papillote).\n1 Yogur."
+  },
+  {
+    "dia": "Jueves",
+    "desayuno": "DESAYUNO:\nCafé con leche.\n1 Tostada con mermelada diet.\n\nMEDIA MAÑANA:\nBocadillo pequeño (50g) de jamón, queso o pavo.\n1 Cortado.",
+    "comida": "Bote de lentejas cocidas (lavadas y escurridas).\nMezcladas con bolsa de ensalada, tomate, maíz, atún al natural y dados de queso.\n1 pieza de fruta.",
+    "merienda": "Elegir una opción:\n- 3 nueces\n- 1 pieza de fruta\n- 1 yogur desnatado\n- 2 tortitas de arroz/avena",
+    "cena": "Bolsa de judía verde y zanahoria para microondas (Al vapor: 4 min).\nPechuga de pollo con especias (Freidora de aire: 12 min).\n1 Yogur."
+  },
+  {
+    "dia": "Viernes",
+    "desayuno": "DESAYUNO:\nCafé con leche.\n1 Tostada con mermelada diet.\n\nMEDIA MAÑANA:\nBocadillo pequeño (50g) de jamón, queso o pavo.\n1 Cortado.",
+    "comida": "10-12 anillas de sepia congeladas (descongeladas y bien secas).\nFreidora de aire: 10-12 min a 190ºC con spray de aceite, ajo y perejil.\nAcompañar con ensalada de bolsa o tomate.\n1 pieza de fruta.",
+    "merienda": "Elegir una opción:\n- 3 nueces\n- 1 pieza de fruta\n- 1 yogur desnatado\n- 2 tortitas de arroz/avena",
+    "cena": "4 rebanadas de pan tostado con tomate triturado al natural (de bote).\n60g de jamón ibérico.\n1 Yogur."
+  },
+  {
+    "dia": "Sábado",
+    "desayuno": "DESAYUNO:\nCafé con leche.\n1 Tostada con mermelada diet.\n\nMEDIA MAÑANA:\nBocadillo pequeño (50g) de jamón, queso o pavo.\n1 Cortado.",
+    "comida": "Gazpacho de brik 100% natural.\nPescado blanco con bolsa de verduras Juliana (Al papillote en el microondas: 5 min, o en freidora de aire).\n1 pieza de fruta.",
+    "merienda": "Elegir una opción:\n- 3 nueces\n- 1 pieza de fruta\n- 1 yogur desnatado\n- 2 tortitas de arroz/avena",
+    "cena": "Pizza pequeña (Hecha en la freidora de aire) o pedir Sushi.\n1 Yogur."
+  },
+  {
+    "dia": "Domingo",
+    "desayuno": "DESAYUNO:\nCafé con leche.\n1 Tostada con mermelada diet.\n\nMEDIA MAÑANA:\nBocadillo pequeño (50g) de jamón, queso o pavo.\n1 Cortado.",
+    "comida": "Libre.\n(Siguiendo las normas de los demás días y usando cocciones fáciles).",
+    "merienda": "Elegir una opción:\n- 3 nueces\n- 1 pieza de fruta\n- 1 yogur desnatado\n- 2 tortitas de arroz/avena",
+    "cena": "Libre.\n(Siguiendo las normas de los demás días y usando cocciones fáciles)."
+  }
+];
+    const diasSemanaMapa = {
+        "Sunday": "Domingo",
+        "Monday": "Lunes",
+        "Tuesday": "Martes",
+        "Wednesday": "Miércoles",
+        "Thursday": "Jueves",
+        "Friday": "Viernes",
+        "Saturday": "Sábado"
+    };
+
+    let currentIndex = 0;
+    let checklistState = {};
+
+    function init() {
+        checkWeeklyReset();
+        renderTabs();
+        setToday();
+    }
+
+    function checkWeeklyReset() {
+        const hoy = new Date();
+        const primeroDeAnio = new Date(hoy.getFullYear(), 0, 1);
+        const dias = Math.floor((hoy - primeroDeAnio) / (24 * 60 * 60 * 1000));
+        const semanaActual = Math.ceil((dias + primeroDeAnio.getDay() + 1) / 7);
+        const identificadorSemana = `${hoy.getFullYear()}_W${semanaActual}`;
+
+        const ultimaSemanaGuardada = localStorage.getItem('dieta_ultima_semana');
+
+        if (ultimaSemanaGuardada !== identificadorSemana) {
+            localStorage.removeItem('dieta_checklist');
+            localStorage.setItem('dieta_ultima_semana', identificadorSemana);
+            checklistState = {};
+        } else {
+            checklistState = JSON.parse(localStorage.getItem('dieta_checklist')) || {};
+        }
+    }
+
+    function renderTabs() {
+        const tabsContainer = document.getElementById('dayTabs');
+        tabsContainer.innerHTML = '';
+        dieta.forEach((item, idx) => {
+            const btn = document.createElement('button');
+            btn.className = 'day-tab' + (idx === currentIndex ? ' active' : '');
+            btn.textContent = item.dia;
+            btn.onclick = () => selectDay(idx);
+            tabsContainer.appendChild(btn);
+        });
+    }
+
+    function updateTabs() {
+        const tabs = document.querySelectorAll('.day-tab');
+        tabs.forEach((tab, idx) => {
+            if(idx === currentIndex) {
+                tab.classList.add('active');
+                tab.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+            } else {
+                tab.classList.remove('active');
+            }
+        });
+    }
+
+    function selectDay(index) {
+        currentIndex = index;
+        renderDayContent();
+        updateTabs();
+    }
+
+    function changeDay(direction) {
+        currentIndex = (currentIndex + direction + dieta.length) % dieta.length;
+        renderDayContent();
+        updateTabs();
+    }
+
+    function setToday() {
+        const todayNameEng = new Date().toLocaleDateString('en-US', { weekday: 'long' });
+        const todayNameEsp = diasSemanaMapa[todayNameEng];
+        const foundIndex = dieta.findIndex(item => item.dia.toLowerCase() === todayNameEsp.toLowerCase());
+        if (foundIndex !== -1) {
+            selectDay(foundIndex);
+        } else {
+            selectDay(0);
+        }
+    }
+
+    function toggleMealCheck(day, mealKey) {
+        const stateKey = `${day}_${mealKey}`;
+        checklistState[stateKey] = !checklistState[stateKey];
+        localStorage.setItem('dieta_checklist', JSON.stringify(checklistState));
+        renderDayContent();
+    }
+
+    function renderDayContent() {
+        const currentData = dieta[currentIndex];
+        document.getElementById('currentDayLabel').textContent = currentData.dia;
+
+        const container = document.getElementById('mealsContainer');
+        container.innerHTML = '';
+
+        const meals = [
+            { key: 'desayuno', label: '☕ Desayuno y Media Mañana', text: currentData.desayuno },
+            { key: 'comida', label: '🍲 Comida (Rápida / Airfryer)', text: currentData.comida },
+            { key: 'merienda', label: '🍎 Merienda', text: currentData.merienda },
+            { key: 'cena', label: '🥗 Cena (Rápida / Airfryer)', text: currentData.cena }
+        ];
+
+        meals.forEach(meal => {
+            const stateKey = `${currentData.dia}_${meal.key}`;
+            const isChecked = !!checklistState[stateKey];
+
+            const card = document.createElement('div');
+            card.className = `meal-card ${isChecked ? 'checked' : ''}`;
+            card.onclick = () => toggleMealCheck(currentData.dia, meal.key);
+
+            card.innerHTML = `
+                <div class="meal-header">
+                    <span class="meal-name">${meal.label}</span>
+                    <div class="checkbox-container"></div>
+                </div>
+                <div class="meal-content">${meal.text}</div>
+            `;
+            container.appendChild(card);
+        });
+    }
+
+    window.onload = init;
+</script>
+
+</body>
+</html>
