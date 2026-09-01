@@ -121,10 +121,10 @@
             font-weight: 700;
             transition: background 0.2s;
             display: flex;
-            flex-direction: column; /* Flecha arriba, texto abajo */
+            flex-direction: column;
             align-items: center;
             justify-content: center;
-            flex: 1; /* Distribución idéntica del espacio */
+            flex: 1;
             padding: 10px 15px;
         }
 
@@ -138,13 +138,13 @@
         }
 
         .btn-arrow {
-            font-size: 26px; /* Flecha bien visible */
+            font-size: 26px;
             line-height: 1;
             margin-bottom: 4px;
         }
 
         .btn-text {
-            font-size: 16px; /* Texto debajo equilibrado */
+            font-size: 16px;
             letter-spacing: 0.5px;
             text-transform: uppercase;
         }
@@ -154,7 +154,7 @@
             color: white;
             box-shadow: 0 4px 6px rgba(0,0,0,0.1);
             margin: 0 auto;
-            flex-direction: row; /* Este botón se mantiene clásico */
+            flex-direction: row;
             gap: 8px;
             padding: 14px 24px;
             font-size: 18px;
@@ -289,54 +289,60 @@
     </div>
 </div>
 
-<script {see_file_for_full_script}>
-    // El script de JavaScript se mantiene exactamente igual, controlando el reinicio semanal automático los lunes y la navegación por los días.
+<script>
     const dieta = [
   {
     "dia": "Lunes",
-    "desayuno": "DESAYUNO:\nCafé con leche.\n1 Tostada con mermelada diet.\n\nMEDIA MAÑANA:\nBocadillo pequeño (50g) de jamón, queso o pavo.\n1 Cortado.",
+    "desayuno": "Café con leche.\n1 Tostada con mermelada diet.",
+    "media_manana": "Bocadillo pequeño (50g) de jamón, queso o pavo.\n1 Cortado.",
     "comida": "Tomates Kumato cherry enteros (sin rellenar) y aliñados.\nFilete de ternera (Freidora de aire: 8 min o vuelta y vuelta en plancha).\n1 pieza de fruta.",
     "merienda": "Elegir una opción:\n- 3 nueces\n- 1 pieza de fruta\n- 1 yogur desnatado\n- 2 tortitas de arroz/avena",
     "cena": "Crema de calabacín de brik (calentar al microondas) con taquitos de jamón.\nTiras de pollo asadas (de paquete) envueltas en fajita integral.\n1 Yogur."
   },
   {
     "dia": "Martes",
-    "desayuno": "DESAYUNO:\nCafé con leche.\n1 Tostada con mermelada diet.\n\nMEDIA MAÑANA:\nBocadillo pequeño (50g) de jamón, queso o pavo.\n1 Cortado.",
+    "desayuno": "Café con leche.\n1 Tostada con mermelada diet.",
+    "media_manana": "Bocadillo pequeño (50g) de jamón, queso o pavo.\n1 Cortado.",
     "comida": "Vasito de arroz integral de microondas (1 min).\nMezclado con ensalada de bolsa, 1 huevo duro (ya comprado cocido) y latita de pollo al natural.\n1 pieza de fruta.",
     "merienda": "Elegir una opción:\n- 3 nueces\n- 1 pieza de fruta\n- 1 yogur desnatado\n- 2 tortitas de arroz/avena",
     "cena": "Bolsa de brócoli o coliflor para microondas (Al vapor: 4 min).\nHamburguesa de ternera (Freidora de aire: 10 min).\n1 Yogur."
   },
   {
     "dia": "Miércoles",
-    "desayuno": "DESAYUNO:\nCafé con leche.\n1 Tostada con mermelada diet.\n\nMEDIA MAÑANA:\nBocadillo pequeño (50g) de jamón, queso o pavo.\n1 Cortado.",
+    "desayuno": "Café con leche.\n1 Tostada con mermelada diet.",
+    "media_manana": "Bocadillo pequeño (50g) de jamón, queso o pavo.\n1 Cortado.",
     "comida": "Crema Vichyssoise de brik 100% natural (fría).\nMedia berenjena cubierta con atún y queso (Asada en freidora de aire: 15 min).\n1 pieza de fruta.",
     "merienda": "Elegir una opción:\n- 3 nueces\n- 1 pieza de fruta\n- 1 yogur desnatado\n- 2 tortitas de arroz/avena",
     "cena": "Bote de cristal de judía verde con patata (Escurrir y calentar).\nTacos de salmón o rape (Freidora de aire: 8 min, o al papillote).\n1 Yogur."
   },
   {
     "dia": "Jueves",
-    "desayuno": "DESAYUNO:\nCafé con leche.\n1 Tostada con mermelada diet.\n\nMEDIA MAÑANA:\nBocadillo pequeño (50g) de jamón, queso o pavo.\n1 Cortado.",
+    "desayuno": "Café con leche.\n1 Tostada con mermelada diet.",
+    "media_manana": "Bocadillo pequeño (50g) de jamón, queso o pavo.\n1 Cortado.",
     "comida": "Bote de lentejas cocidas (lavadas y escurridas).\nMezcladas con bolsa de ensalada, tomate, maíz, atún al natural y dados de queso.\n1 pieza de fruta.",
     "merienda": "Elegir una opción:\n- 3 nueces\n- 1 pieza de fruta\n- 1 yogur desnatado\n- 2 tortitas de arroz/avena",
     "cena": "Bolsa de judía verde y zanahoria para microondas (Al vapor: 4 min).\nPechuga de pollo con especias (Freidora de aire: 12 min).\n1 Yogur."
   },
   {
     "dia": "Viernes",
-    "desayuno": "DESAYUNO:\nCafé con leche.\n1 Tostada con mermelada diet.\n\nMEDIA MAÑANA:\nBocadillo pequeño (50g) de jamón, queso o pavo.\n1 Cortado.",
+    "desayuno": "Café con leche.\n1 Tostada con mermelada diet.",
+    "media_manana": "Bocadillo pequeño (50g) de jamón, queso o pavo.\n1 Cortado.",
     "comida": "10-12 anillas de sepia congeladas (descongeladas y bien secas).\nFreidora de aire: 10-12 min a 190ºC con spray de aceite, ajo y perejil.\nAcompañar con ensalada de bolsa o tomate.\n1 pieza de fruta.",
     "merienda": "Elegir una opción:\n- 3 nueces\n- 1 pieza de fruta\n- 1 yogur desnatado\n- 2 tortitas de arroz/avena",
     "cena": "4 rebanadas de pan tostado con tomate triturado al natural (de bote).\n60g de jamón ibérico.\n1 Yogur."
   },
   {
     "dia": "Sábado",
-    "desayuno": "DESAYUNO:\nCafé con leche.\n1 Tostada con mermelada diet.\n\nMEDIA MAÑANA:\nBocadillo pequeño (50g) de jamón, queso o pavo.\n1 Cortado.",
+    "desayuno": "Café con leche.\n1 Tostada con mermelada diet.",
+    "media_manana": "Bocadillo pequeño (50g) de jamón, queso o pavo.\n1 Cortado.",
     "comida": "Gazpacho de brik 100% natural.\nPescado blanco con bolsa de verduras Juliana (Al papillote en el microondas: 5 min, o en freidora de aire).\n1 pieza de fruta.",
     "merienda": "Elegir una opción:\n- 3 nueces\n- 1 pieza de fruta\n- 1 yogur desnatado\n- 2 tortitas de arroz/avena",
     "cena": "Pizza pequeña (Hecha en la freidora de aire) o pedir Sushi.\n1 Yogur."
   },
   {
     "dia": "Domingo",
-    "desayuno": "DESAYUNO:\nCafé con leche.\n1 Tostada con mermelada diet.\n\nMEDIA MAÑANA:\nBocadillo pequeño (50g) de jamón, queso o pavo.\n1 Cortado.",
+    "desayuno": "Café con leche.\n1 Tostada con mermelada diet.",
+    "media_manana": "Bocadillo pequeño (50g) de jamón, queso o pavo.\n1 Cortado.",
     "comida": "Libre.\n(Siguiendo las normas de los demás días y usando cocciones fáciles).",
     "merienda": "Elegir una opción:\n- 3 nueces\n- 1 pieza de fruta\n- 1 yogur desnatado\n- 2 tortitas de arroz/avena",
     "cena": "Libre.\n(Siguiendo las normas de los demás días y usando cocciones fáciles)."
@@ -441,7 +447,8 @@
         container.innerHTML = '';
 
         const meals = [
-            { key: 'desayuno', label: '☕ Desayuno y Media Mañana', text: currentData.desayuno },
+            { key: 'desayuno', label: '☕ Desayuno', text: currentData.desayuno },
+            { key: 'media_manana', label: '🥪 Media Mañana', text: currentData.media_manana },
             { key: 'comida', label: '🍲 Comida (Rápida / Airfryer)', text: currentData.comida },
             { key: 'merienda', label: '🍎 Merienda', text: currentData.merienda },
             { key: 'cena', label: '🥗 Cena (Rápida / Airfryer)', text: currentData.cena }
